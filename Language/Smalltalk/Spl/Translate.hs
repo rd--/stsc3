@@ -4,7 +4,7 @@
 -}
 module Language.Smalltalk.Spl.Translate where
 
-import Data.Bifunctor {- base -}
+--import Data.Bifunctor {- base -}
 import Data.Char {- base -}
 import Data.List {- base -}
 
@@ -18,8 +18,8 @@ import qualified Language.Smalltalk.Ansi.Expr.Print as Expr.Print {- stsc3 -}
 import qualified Language.Smalltalk.Ansi.Print as Ansi.Print {- stsc3 -}
 
 import Language.Smalltalk.Spl.Ast {- stsc3 -}
-import qualified Language.Smalltalk.Spl.Lexer as Spl.Lexer {- stsc3 -}
-import qualified Language.Smalltalk.Spl.Parser as Spl.Parser {- stsc3 -}
+--import qualified Language.Smalltalk.Spl.Lexer as Spl.Lexer {- stsc3 -}
+--import qualified Language.Smalltalk.Spl.Parser as Spl.Parser {- stsc3 -}
 import qualified Language.Smalltalk.Spl.Rewrite as Spl.Rewrite {- stsc3 -}
 
 import qualified Language.Smalltalk.Spl.Lexer as Spl.Lexer {- stsc3 -}

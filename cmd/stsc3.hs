@@ -17,10 +17,10 @@ import qualified Language.Smalltalk.Som as Som {- stsc3 -}
 
 import qualified Language.Smalltalk.Spl.Ast as Spl {- stsc3 -}
 import qualified Language.Smalltalk.Spl.Ast.Print as Spl {- stsc3 -}
-import qualified Language.Smalltalk.Spl.Lexer as Spl {- stsc3 -}
+-- import qualified Language.Smalltalk.Spl.Lexer as Spl {- stsc3 -}
 -- import qualified Language.Smalltalk.Spl.Ndef as Sc {- stsc3 -}
 
-import qualified Language.Smalltalk.Spl.Parser as Spl {- stsc3 -}
+-- import qualified Language.Smalltalk.Spl.Parser as Spl {- stsc3 -}
 import qualified Language.Smalltalk.Spl.Translate as Spl {- stsc3 -}
 
 -- | Parse and then pretty print Smalltalk program, using Parsec parser.
@@ -196,13 +196,13 @@ main = do
   let trs in_ty out_ty =
         case (in_ty, out_ty) of
           ("spl", "st") -> Spl.splToSt
-          ("spl", "st") -> Spl.splToSt
+          -- ("spl", "st") -> Spl.splToSt
           ("spl", "js") -> Spl.splToJs (Just "sc.") -- Nothing
           ("spl", "spl") -> Spl.splToSpl
           ("spl", "scm") -> Spl.splToScheme
           ("spl", "ast") -> Spl.splToAst
           _ -> error "stsc3: unknown translation"
-      par_trs i o = String.unparagraphs . map (trs i o) . String.paragraphs
+      par_trs i x = String.unparagraphs . map (trs i x) . String.paragraphs
   case a of
     -- ["rewrite", "ndef"] -> interact Spl.splUgenToNdef
     "som" : "cat" : fn_seq ->
@@ -216,7 +216,7 @@ main = do
         ( \fn ->
             case src of
               "spl" -> putStrLn fn >> spl_cat_fragments fn
-              "spl" -> putStrLn fn >> spl_cat_fragments fn
+              -- "spl" -> putStrLn fn >> spl_cat_fragments fn
               _ -> error "stsc3: unknown source"
         )
         fn_seq
